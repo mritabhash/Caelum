@@ -47,7 +47,15 @@ export function ChartPage({ profileId }: { profileId?: string }) {
       </header>
       {error && <ErrorNote message={error} onRetry={load} />}
       {!chart ? <Spinner /> : (
-        <>
+        <ChartDetails chart={chart} houseSystem={houseSystem} setHouseSystem={setHouseSystem} />
+      )}
+    </main>
+  );
+}
+
+export function ChartDetails({ chart, houseSystem, setHouseSystem }: { chart: Chart; houseSystem: string; setHouseSystem: (s: 'placidus' | 'whole_sign' | 'equal') => void }) {
+  const { t } = useI18n();
+  return (        <>
           <BirthLine chart={chart} />
           {chart.reliability.unavailable.length > 0 && (
             <p className="note">{t('chart.unavailable', { items: chart.reliability.unavailable.map((x) => x.replace(/_/g, ' ')).join(', ') })}</p>
@@ -57,10 +65,7 @@ export function ChartPage({ profileId }: { profileId?: string }) {
             ? <Western chart={chart} houseSystem={houseSystem} setHouseSystem={setHouseSystem} />
             : <Vedic chart={chart} />}
           <p className="hint calc-note">{t('chart.calc_note', { provider: chart.ephemeris.provider, accuracy: chart.ephemeris.accuracy })}</p>
-        </>
-      )}
-    </main>
-  );
+        </>);
 }
 
 function BirthLine({ chart }: { chart: Chart }) {

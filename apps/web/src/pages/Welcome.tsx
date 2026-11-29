@@ -3,6 +3,7 @@ import { api } from '../../../../packages/shared/src/api';
 import type { BirthProfileInput, Tradition } from '../../../../packages/shared/src/types';
 import { ArtSlot } from '../components/ArtSlot';
 import { EMPTY_BIRTH, PlaceSearch, TimeFields } from '../components/BirthForm';
+import { BrowserChart } from './BrowserChart';
 import { Orrery } from '../components/Orrery';
 import { ErrorNote, Field, Rule } from '../components/ui';
 import { LANGUAGES, useI18n } from '../i18n';
@@ -68,10 +69,12 @@ export function Onboarding() {
     }
   };
 
+  if (STATIC_PAGES && step === total) return <BrowserChart birth={v} tradition={tradition} setTradition={setTradition} back={() => setStep(total - 1)} />;
+
   return (
     <main className="onboarding" id="main">
       <div className="onb-art"><ArtSlot slot="onboarding-sky" decorative /></div>
-      <form className="onb-card" onSubmit={(e: { preventDefault(): void }) => { e.preventDefault(); if (!canNext) return; if (step < total - 1) setStep(step + 1); else if (!STATIC_PAGES) finish(); }}>
+      <form className="onb-card" onSubmit={(e: { preventDefault(): void }) => { e.preventDefault(); if (!canNext) return; if (step < total - 1) setStep(step + 1); else if (STATIC_PAGES) setStep(total); else finish(); }}>
         <p className="eyebrow">{t('onb.step', { n: step + 1, total })}</p>
         <div className="progress" aria-hidden="true"><span style={{ width: `${((step + 1) / total) * 100}%` }} /></div>
 
@@ -133,11 +136,11 @@ export function Onboarding() {
             </fieldset>
           </>
         )}
-        {STATIC_PAGES && step === total - 1 && <p className="note">{t('onb.pages_note')}</p>}
+
         {error && <ErrorNote message={error} />}
         <div className="actions">
           {step > 0 && <button type="button" className="btn btn-quiet" onClick={() => setStep(step - 1)}>{t('common.back')}</button>}
-          <button className="btn btn-primary" disabled={!canNext || busy || (STATIC_PAGES && step === total - 1)}>{step < total - 1 ? t('common.next') : t('onb.finish')}</button>
+          <button className="btn btn-primary" disabled={!canNext || busy}>{step < total - 1 ? t('common.next') : t('onb.finish')}</button>
         </div>
       </form>
     </main>

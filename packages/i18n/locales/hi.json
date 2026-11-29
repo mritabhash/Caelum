@@ -40,7 +40,7 @@
  "onb.place.placeholder": "शहर का नाम लिखें",
  "onb.prefs.title": "आप कैसे खोजना चाहेंगे?",
  "onb.prefs.language": "भाषा",
- "onb.pages_note": "यहाँ आप जन्म विवरण भर सकते हैं। कुंडली बनाने के लिए गणना सेवा चाहिए, जो इस साइट पर उपलब्ध नहीं है।",
+ "onb.pages_note": "आपके दिए गए जन्म विवरण से इसी ब्राउज़र में कुंडली बनती है।",
   "onb.finish": "मेरी कुंडली बनाएँ",
  "home.greeting.morning": "सुप्रभात, {name}",
  "home.greeting.afternoon": "नमस्ते, {name}",

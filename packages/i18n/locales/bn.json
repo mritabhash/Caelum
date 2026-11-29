@@ -40,7 +40,7 @@
  "onb.place.placeholder": "শহরের নাম লিখুন",
  "onb.prefs.title": "কীভাবে খুঁজে দেখতে চান?",
  "onb.prefs.language": "ভাষা",
- "onb.pages_note": "এখানে জন্মের তথ্য দিতে পারবেন। কোষ্ঠী আঁকার জন্য গণনা পরিষেবা প্রয়োজন, যা এই সাইটে উপলব্ধ নেই।",
+ "onb.pages_note": "আপনার দেওয়া জন্মের তথ্য দিয়ে এই ব্রাউজারেই কোষ্ঠী আঁকা হয়।",
   "onb.finish": "আমার কোষ্ঠী আঁকুন",
  "home.greeting.morning": "সুপ্রভাত, {name}",
  "home.greeting.afternoon": "নমস্কার, {name}",

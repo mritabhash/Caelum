@@ -1,6 +1,6 @@
 // Production build: esbuild bundles TypeScript/JSX; public/ is copied to dist/assets.
 import { build, context } from 'esbuild';
-import { cpSync, mkdirSync, copyFileSync, rmSync } from 'node:fs';
+import { cpSync, mkdirSync, copyFileSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 
 const watch = process.argv.includes('--watch');
 const nodePaths = (process.env.NODE_PATH || '').split(':').filter(Boolean);
@@ -18,3 +18,13 @@ const options = {
   logLevel: 'info',
 };
 if (watch) { const ctx = await context(options); await ctx.watch(); } else { await build(options); }
+if (process.argv.includes('--pages')) {
+  const { packageChartEngine } = await import('./package-engine.mjs');
+  await packageChartEngine();
+  for (const file of ['index.html', 'assets/main.js', 'assets/main.css']) {
+    const path = 'dist/' + file;
+    let content = readFileSync(path, 'utf8').replaceAll('/assets/', '/Caelum/assets/');
+    if (file === 'index.html') content = content.replace('main.js"', 'main.js?v=3"');
+    writeFileSync(path, content);
+  }
+}
