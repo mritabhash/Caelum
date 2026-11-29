@@ -13,8 +13,8 @@ const options = {
   entryPoints: { main: 'src/main.tsx' },
   bundle: true, outdir: 'dist/assets', format: 'esm', target: ['es2020', 'safari15'],
   minify: !watch, sourcemap: true, jsx: 'automatic', nodePaths,
-  loader: { '.json': 'json' }, external: ['/assets/*'],
-  define: { 'process.env.NODE_ENV': watch ? '"development"' : '"production"' },
+  loader: { '.json': 'json', '.csv': 'text' }, external: ['/assets/*'],
+  define: { STATIC_PAGES: JSON.stringify(process.argv.includes('--pages')), BUILT_IN_ZONES: JSON.stringify(Intl.supportedValuesOf('timeZone')), 'process.env.NODE_ENV': watch ? '"development"' : '"production"' },
   logLevel: 'info',
 };
 if (watch) { const ctx = await context(options); await ctx.watch(); } else { await build(options); }

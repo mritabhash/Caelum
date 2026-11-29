@@ -32,7 +32,7 @@ export function AppProvider({ children }: { children?: ReactNode }) {
     }
   };
 
-  useEffect(() => { refresh().finally(() => setReady(true)); }, []);
+  useEffect(() => { if (STATIC_PAGES) { setReady(true); return; } refresh().finally(() => setReady(true)); }, []);
 
   const setTradition = (t: Tradition) => {
     setTraditionState(t);

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api } from '../../../../packages/shared/src/api';
 import type { BirthProfileInput, Place, Relation, TimeAccuracy } from '../../../../packages/shared/src/types';
 import { useI18n } from '../i18n';
+import { localZones, searchPlaces } from '../places';
 import { Field } from './ui';
 
 export const EMPTY_BIRTH: BirthProfileInput = {
@@ -15,18 +16,24 @@ export function PlaceSearch({ value, onPick }: { value: BirthProfileInput; onPic
   const [results, setResults] = useState<Place[]>([]);
   const [open, setOpen] = useState(false);
   const [manual, setManual] = useState(false);
-  const [zones, setZones] = useState<string[]>([]);
+  const [zones, setZones] = useState<string[]>(localZones);
   const [active, setActive] = useState(0);
 
   useEffect(() => {
     if (!open || q.trim().length < 2) { setResults([]); return; }
-    const h = setTimeout(() => {
-      api.geoSearch(q).then((r) => { setResults(r.results); setActive(0); }).catch(() => setResults([]));
+    let current = true;
+    const h = setTimeout(async () => {
+      let matches = searchPlaces(q);
+      if (!STATIC_PAGES) {
+        const response = await api.geoSearch(q).catch(() => null);
+        if (response?.results.length) matches = response.results;
+      }
+      if (current) { setResults(matches); setActive(0); }
     }, 180);
-    return () => clearTimeout(h);
+    return () => { current = false; clearTimeout(h); };
   }, [q, open]);
 
-  useEffect(() => { if (manual && !zones.length) api.timezones().then((r) => setZones(r.timezones)); }, [manual]);
+  useEffect(() => { if (manual && !STATIC_PAGES) api.timezones().then((r) => setZones([...new Set([...r.timezones, ...localZones])].sort())).catch(() => {}); }, [manual]);
 
   const pick = (p: Place) => {
     setQ(p.label); setOpen(false);

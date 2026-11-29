@@ -53,6 +53,7 @@
   "onb.prefs.vedic_desc": "Sidereal zodiac (Lahiri), Kundli, nakshatras and dashas.",
   "onb.prefs.language": "Language",
   "onb.prefs.interests": "What are you curious about?",
+  "onb.pages_note": "You can explore the birth form here. Drawing a chart requires the Caelum calculation service, which is offline on this site.",
   "onb.finish": "Draw my chart",
   "interest.career": "Career",
   "interest.relationships": "Relationships",
