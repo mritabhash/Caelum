@@ -1,0 +1,19 @@
+services:
+  engine:
+    build: { context: ., dockerfile: Dockerfile.engine }
+    ports: ["8001:8001"]
+  api:
+    build: .
+    env_file: .env
+    environment:
+      ENGINE_MODE: http
+      ENGINE_URL: http://engine:8001
+    ports: ["8080:8080"]
+    volumes: ["caelum-data:/data"]
+    depends_on: [engine]
+  # Ollama for local model testing (optional): set AI_PROVIDER=ollama, AI_BASE_URL=http://ollama:11434/v1
+  # ollama:
+  #   image: ollama/ollama
+  #   ports: ["11434:11434"]
+volumes:
+  caelum-data:

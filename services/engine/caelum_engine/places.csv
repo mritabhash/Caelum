@@ -1,0 +1,156 @@
+name|admin|country|lat|lon|tz
+Kolkata|West Bengal|India|22.5726|88.3639|Asia/Kolkata
+Mumbai|Maharashtra|India|19.0760|72.8777|Asia/Kolkata
+Delhi|Delhi|India|28.6139|77.2090|Asia/Kolkata
+New Delhi|Delhi|India|28.6139|77.2090|Asia/Kolkata
+Bengaluru|Karnataka|India|12.9716|77.5946|Asia/Kolkata
+Chennai|Tamil Nadu|India|13.0827|80.2707|Asia/Kolkata
+Hyderabad|Telangana|India|17.3850|78.4867|Asia/Kolkata
+Ahmedabad|Gujarat|India|23.0225|72.5714|Asia/Kolkata
+Pune|Maharashtra|India|18.5204|73.8567|Asia/Kolkata
+Jaipur|Rajasthan|India|26.9124|75.7873|Asia/Kolkata
+Lucknow|Uttar Pradesh|India|26.8467|80.9462|Asia/Kolkata
+Varanasi|Uttar Pradesh|India|25.3176|82.9739|Asia/Kolkata
+Patna|Bihar|India|25.5941|85.1376|Asia/Kolkata
+Bhubaneswar|Odisha|India|20.2961|85.8245|Asia/Kolkata
+Guwahati|Assam|India|26.1445|91.7362|Asia/Kolkata
+Siliguri|West Bengal|India|26.7271|88.3953|Asia/Kolkata
+Howrah|West Bengal|India|22.5958|88.2636|Asia/Kolkata
+Durgapur|West Bengal|India|23.5204|87.3119|Asia/Kolkata
+Kochi|Kerala|India|9.9312|76.2673|Asia/Kolkata
+Thiruvananthapuram|Kerala|India|8.5241|76.9366|Asia/Kolkata
+Chandigarh|Chandigarh|India|30.7333|76.7794|Asia/Kolkata
+Indore|Madhya Pradesh|India|22.7196|75.8577|Asia/Kolkata
+Bhopal|Madhya Pradesh|India|23.2599|77.4126|Asia/Kolkata
+Nagpur|Maharashtra|India|21.1458|79.0882|Asia/Kolkata
+Surat|Gujarat|India|21.1702|72.8311|Asia/Kolkata
+Dhaka|Dhaka|Bangladesh|23.8103|90.4125|Asia/Dhaka
+Chittagong|Chittagong|Bangladesh|22.3569|91.7832|Asia/Dhaka
+Sylhet|Sylhet|Bangladesh|24.8949|91.8687|Asia/Dhaka
+Kathmandu|Bagmati|Nepal|27.7172|85.3240|Asia/Kathmandu
+Colombo|Western|Sri Lanka|6.9271|79.8612|Asia/Colombo
+Karachi|Sindh|Pakistan|24.8607|67.0011|Asia/Karachi
+Lahore|Punjab|Pakistan|31.5204|74.3587|Asia/Karachi
+Islamabad|Islamabad|Pakistan|33.6844|73.0479|Asia/Karachi
+Sydney|New South Wales|Australia|-33.8688|151.2093|Australia/Sydney
+Melbourne|Victoria|Australia|-37.8136|144.9631|Australia/Melbourne
+Brisbane|Queensland|Australia|-27.4698|153.0251|Australia/Brisbane
+Perth|Western Australia|Australia|-31.9505|115.8605|Australia/Perth
+Adelaide|South Australia|Australia|-34.9285|138.6007|Australia/Adelaide
+Canberra|Australian Capital Territory|Australia|-35.2809|149.1300|Australia/Sydney
+Hobart|Tasmania|Australia|-42.8821|147.3272|Australia/Hobart
+Darwin|Northern Territory|Australia|-12.4634|130.8456|Australia/Darwin
+Auckland|Auckland|New Zealand|-36.8485|174.7633|Pacific/Auckland
+Wellington|Wellington|New Zealand|-41.2866|174.7756|Pacific/Auckland
+Tokyo|Tokyo|Japan|35.6762|139.6503|Asia/Tokyo
+Osaka|Osaka|Japan|34.6937|135.5023|Asia/Tokyo
+Kyoto|Kyoto|Japan|35.0116|135.7681|Asia/Tokyo
+Seoul|Seoul|South Korea|37.5665|126.9780|Asia/Seoul
+Busan|Busan|South Korea|35.1796|129.0756|Asia/Seoul
+Beijing|Beijing|China|39.9042|116.4074|Asia/Shanghai
+Shanghai|Shanghai|China|31.2304|121.4737|Asia/Shanghai
+Guangzhou|Guangdong|China|23.1291|113.2644|Asia/Shanghai
+Shenzhen|Guangdong|China|22.5431|114.0579|Asia/Shanghai
+Chengdu|Sichuan|China|30.5728|104.0668|Asia/Shanghai
+Hong Kong|Hong Kong|China|22.3193|114.1694|Asia/Hong_Kong
+Taipei|Taipei|Taiwan|25.0330|121.5654|Asia/Taipei
+Singapore|Singapore|Singapore|1.3521|103.8198|Asia/Singapore
+Kuala Lumpur|Kuala Lumpur|Malaysia|3.1390|101.6869|Asia/Kuala_Lumpur
+Jakarta|Jakarta|Indonesia|-6.2088|106.8456|Asia/Jakarta
+Surabaya|East Java|Indonesia|-7.2575|112.7521|Asia/Jakarta
+Denpasar|Bali|Indonesia|-8.6705|115.2126|Asia/Makassar
+Bangkok|Bangkok|Thailand|13.7563|100.5018|Asia/Bangkok
+Manila|Metro Manila|Philippines|14.5995|120.9842|Asia/Manila
+Ho Chi Minh City|Ho Chi Minh|Vietnam|10.8231|106.6297|Asia/Ho_Chi_Minh
+Hanoi|Hanoi|Vietnam|21.0278|105.8342|Asia/Bangkok
+Dubai|Dubai|United Arab Emirates|25.2048|55.2708|Asia/Dubai
+Abu Dhabi|Abu Dhabi|United Arab Emirates|24.4539|54.3773|Asia/Dubai
+Riyadh|Riyadh|Saudi Arabia|24.7136|46.6753|Asia/Riyadh
+Jeddah|Makkah|Saudi Arabia|21.4858|39.1925|Asia/Riyadh
+Doha|Doha|Qatar|25.2854|51.5310|Asia/Qatar
+Muscat|Muscat|Oman|23.5880|58.3829|Asia/Muscat
+Tehran|Tehran|Iran|35.6892|51.3890|Asia/Tehran
+Istanbul|Istanbul|Turkey|41.0082|28.9784|Europe/Istanbul
+Cairo|Cairo|Egypt|30.0444|31.2357|Africa/Cairo
+Beirut|Beirut|Lebanon|33.8938|35.5018|Asia/Beirut
+Amman|Amman|Jordan|31.9454|35.9284|Asia/Amman
+Tel Aviv|Tel Aviv|Israel|32.0853|34.7818|Asia/Jerusalem
+Nairobi|Nairobi|Kenya|-1.2921|36.8219|Africa/Nairobi
+Lagos|Lagos|Nigeria|6.5244|3.3792|Africa/Lagos
+Accra|Greater Accra|Ghana|5.6037|-0.1870|Africa/Accra
+Johannesburg|Gauteng|South Africa|-26.2041|28.0473|Africa/Johannesburg
+Cape Town|Western Cape|South Africa|-33.9249|18.4241|Africa/Johannesburg
+Casablanca|Casablanca-Settat|Morocco|33.5731|-7.5898|Africa/Casablanca
+London|England|United Kingdom|51.5074|-0.1278|Europe/London
+Manchester|England|United Kingdom|53.4808|-2.2426|Europe/London
+Edinburgh|Scotland|United Kingdom|55.9533|-3.1883|Europe/London
+Birmingham|England|United Kingdom|52.4862|-1.8904|Europe/London
+Dublin|Leinster|Ireland|53.3498|-6.2603|Europe/Dublin
+Paris|Ile-de-France|France|48.8566|2.3522|Europe/Paris
+Lyon|Auvergne-Rhone-Alpes|France|45.7640|4.8357|Europe/Paris
+Marseille|Provence-Alpes-Cote d'Azur|France|43.2965|5.3698|Europe/Paris
+Berlin|Berlin|Germany|52.5200|13.4050|Europe/Berlin
+Munich|Bavaria|Germany|48.1351|11.5820|Europe/Berlin
+Hamburg|Hamburg|Germany|53.5511|9.9937|Europe/Berlin
+Frankfurt|Hesse|Germany|50.1109|8.6821|Europe/Berlin
+Amsterdam|North Holland|Netherlands|52.3676|4.9041|Europe/Amsterdam
+Brussels|Brussels|Belgium|50.8503|4.3517|Europe/Brussels
+Zurich|Zurich|Switzerland|47.3769|8.5417|Europe/Zurich
+Geneva|Geneva|Switzerland|46.2044|6.1432|Europe/Zurich
+Vienna|Vienna|Austria|48.2082|16.3738|Europe/Vienna
+Prague|Prague|Czechia|50.0755|14.4378|Europe/Prague
+Warsaw|Masovia|Poland|52.2297|21.0122|Europe/Warsaw
+Budapest|Budapest|Hungary|47.4979|19.0402|Europe/Budapest
+Copenhagen|Capital Region|Denmark|55.6761|12.5683|Europe/Copenhagen
+Stockholm|Stockholm|Sweden|59.3293|18.0686|Europe/Stockholm
+Oslo|Oslo|Norway|59.9139|10.7522|Europe/Oslo
+Helsinki|Uusimaa|Finland|60.1699|24.9384|Europe/Helsinki
+Reykjavik|Capital Region|Iceland|64.1466|-21.9426|Atlantic/Reykjavik
+Tromso|Troms|Norway|69.6492|18.9553|Europe/Oslo
+Madrid|Madrid|Spain|40.4168|-3.7038|Europe/Madrid
+Barcelona|Catalonia|Spain|41.3874|2.1686|Europe/Madrid
+Seville|Andalusia|Spain|37.3891|-5.9845|Europe/Madrid
+Lisbon|Lisbon|Portugal|38.7223|-9.1393|Europe/Lisbon
+Porto|Porto|Portugal|41.1579|-8.6291|Europe/Lisbon
+Rome|Lazio|Italy|41.9028|12.4964|Europe/Rome
+Milan|Lombardy|Italy|45.4642|9.1900|Europe/Rome
+Naples|Campania|Italy|40.8518|14.2681|Europe/Rome
+Florence|Tuscany|Italy|43.7696|11.2558|Europe/Rome
+Athens|Attica|Greece|37.9838|23.7275|Europe/Athens
+Moscow|Moscow|Russia|55.7558|37.6173|Europe/Moscow
+Kyiv|Kyiv|Ukraine|50.4501|30.5234|Europe/Kyiv
+New York|New York|United States|40.7128|-74.0060|America/New_York
+Los Angeles|California|United States|34.0522|-118.2437|America/Los_Angeles
+San Francisco|California|United States|37.7749|-122.4194|America/Los_Angeles
+Chicago|Illinois|United States|41.8781|-87.6298|America/Chicago
+Houston|Texas|United States|29.7604|-95.3698|America/Chicago
+Dallas|Texas|United States|32.7767|-96.7970|America/Chicago
+Austin|Texas|United States|30.2672|-97.7431|America/Chicago
+Phoenix|Arizona|United States|33.4484|-112.0740|America/Phoenix
+Denver|Colorado|United States|39.7392|-104.9903|America/Denver
+Seattle|Washington|United States|47.6062|-122.3321|America/Los_Angeles
+Boston|Massachusetts|United States|42.3601|-71.0589|America/New_York
+Washington|District of Columbia|United States|38.9072|-77.0369|America/New_York
+Miami|Florida|United States|25.7617|-80.1918|America/New_York
+Atlanta|Georgia|United States|33.7490|-84.3880|America/New_York
+Philadelphia|Pennsylvania|United States|39.9526|-75.1652|America/New_York
+Detroit|Michigan|United States|42.3314|-83.0458|America/Detroit
+Honolulu|Hawaii|United States|21.3069|-157.8583|Pacific/Honolulu
+Anchorage|Alaska|United States|61.2181|-149.9003|America/Anchorage
+Toronto|Ontario|Canada|43.6532|-79.3832|America/Toronto
+Vancouver|British Columbia|Canada|49.2827|-123.1207|America/Vancouver
+Montreal|Quebec|Canada|45.5019|-73.5674|America/Toronto
+Calgary|Alberta|Canada|51.0447|-114.0719|America/Edmonton
+Ottawa|Ontario|Canada|45.4215|-75.6972|America/Toronto
+Mexico City|Mexico City|Mexico|19.4326|-99.1332|America/Mexico_City
+Guadalajara|Jalisco|Mexico|20.6597|-103.3496|America/Mexico_City
+Bogota|Bogota|Colombia|4.7110|-74.0721|America/Bogota
+Lima|Lima|Peru|-12.0464|-77.0428|America/Lima
+Santiago|Santiago Metropolitan|Chile|-33.4489|-70.6693|America/Santiago
+Buenos Aires|Buenos Aires|Argentina|-34.6037|-58.3816|America/Argentina/Buenos_Aires
+Sao Paulo|Sao Paulo|Brazil|-23.5505|-46.6333|America/Sao_Paulo
+Rio de Janeiro|Rio de Janeiro|Brazil|-22.9068|-43.1729|America/Sao_Paulo
+Brasilia|Federal District|Brazil|-15.7975|-47.8919|America/Sao_Paulo
+Salvador|Bahia|Brazil|-12.9777|-38.5016|America/Bahia
+Caracas|Capital District|Venezuela|10.4806|-66.9036|America/Caracas
+Havana|Havana|Cuba|23.1136|-82.3666|America/Havana

@@ -1,0 +1,8 @@
+FROM python:3.12-slim
+WORKDIR /app
+RUN pip install --no-cache-dir starlette uvicorn pydantic && apt-get update && apt-get install -y --no-install-recommends tzdata && rm -rf /var/lib/apt/lists/*
+COPY services/engine ./engine
+ENV PYTHONPATH=/app/engine
+USER nobody
+EXPOSE 8001
+CMD ["uvicorn", "caelum_engine.service:app", "--host", "0.0.0.0", "--port", "8001"]

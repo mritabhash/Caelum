@@ -1,0 +1,27 @@
+flowchart TB
+  subgraph Clients
+    W[Web app<br/>React + TS]
+    M[Expo mobile<br/>planned]
+  end
+  W -->|REST + SSE, cookie session| API
+  M -.->|same API client| API
+  subgraph API[API service · services/api]
+    AUTH[Auth & sessions]
+    PROF[Profiles & charts]
+    CONV[Conversation API]
+    PRIV[Privacy & admin<br/>audit log]
+  end
+  CONV --> ORCH
+  subgraph AI[AI orchestration · services/ai]
+    ORCH[Orchestrator] --> SAFE[Safety policy]
+    ORCH --> CTX[Context & tools<br/>user-scoped]
+    ORCH --> RAG[Retrieval interface]
+    ORCH --> PI[Provider interface]
+    PI --> MOCK[Mock]
+    PI --> OAI[OpenAI-compatible:<br/>hosted · Ollama · vLLM · SGLang · Qwen]
+  end
+  PROF --> ENG
+  CTX --> ENG
+  ENG[Calculation engine<br/>services/engine<br/>in-process or HTTP]
+  API --> DB[(SQLite dev /<br/>PostgreSQL prod)]
+  RAG --> DB

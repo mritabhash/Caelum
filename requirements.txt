@@ -1,0 +1,9 @@
+starlette>=0.40
+uvicorn>=0.30
+pydantic>=2.7
+anyio>=4
+httpx>=0.27        # or httpx2
+python-multipart>=0.0.9
+PyJWT[crypto]>=2.8 # OAuth id_token verification
+pytest>=8
+# optional: pyswisseph (AGPL/commercial; see engine/ephemeris.py)
