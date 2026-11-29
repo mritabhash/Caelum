@@ -73,6 +73,7 @@ function Shell() {
           </a>
         </header>
       )}
+      <header className="atlas-bar"><a href="#/" className="atlas-word">✧ Caelum</a><a href="https://quiet-arcade.club/">Quiet Arcade ↗</a></header>
       {page}
     </>
   );

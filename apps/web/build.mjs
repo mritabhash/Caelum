@@ -23,8 +23,8 @@ if (process.argv.includes('--pages')) {
   await packageChartEngine();
   for (const file of ['index.html', 'assets/main.js', 'assets/main.css']) {
     const path = 'dist/' + file;
-    let content = readFileSync(path, 'utf8').replaceAll('/assets/', '/Caelum/assets/');
-    if (file === 'index.html') content = content.replace('main.js"', 'main.js?v=3"');
+    let content = readFileSync(path, 'utf8').replaceAll('/assets/', (process.env.CAELUM_BASE || '/Caelum/') + 'assets/');
+    if (file === 'index.html') content = content.replace('main.js"', 'main.js?v=4"');
     writeFileSync(path, content);
   }
 }

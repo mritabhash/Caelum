@@ -406,3 +406,67 @@ table.data { width: 100%; border-collapse: collapse; font-size: .92rem; }
 @keyframes portrait-breath {0%,100%{transform:scale(1)}50%{transform:scale(1.012,1.019)}}
 @keyframes portrait-light {0%,100%{opacity:.55}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.portrait-figure,.is-thinking .portrait-aureole{animation:none}}
+/* Quiet Arcade observatory */
+.atlas-bar {height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,90px);background:#111617;border-bottom:1px solid #b39b6d44;color:#f6e9cd}
+.atlas-bar a {color:inherit;text-decoration:none;font:500 .83rem var(--sans);letter-spacing:.055em;padding:10px 0}
+.atlas-bar .atlas-word {font:1.65rem var(--serif);letter-spacing:.02em}
+.observatory {position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:space-between;min-height:calc(100svh - 64px);background:#101a1e;color:#f9ecd9}
+.night-paint {position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#10191ef5 4%,#10191e96 62%,#15252a88),linear-gradient(0deg,#101818 1%,transparent 55%),url('/assets/art/hero-atlas.webp') center/cover}
+.observatory>.living-stars {z-index:-1}
+.observatory-layout {width:min(1450px,100%);margin:auto;display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;padding:clamp(28px,4vw,72px) clamp(20px,6vw,110px);gap:3vw}
+.observatory-copy {animation:rise-in .7s ease both}
+.folio-label,.bearing,.cabinet-controls button {font:500 .72rem var(--sans);text-transform:uppercase;letter-spacing:.15em}
+.folio-label {color:#dec18d;border-top:1px solid #c1a37290;padding-top:17px;width:fit-content}
+.observatory h1 {font:400 clamp(6rem,11vw,12rem)/.98 var(--serif);letter-spacing:-.065em;color:#fff2da;margin:.12em 0}
+.sky-intro {font:italic clamp(1.45rem,2.45vw,2.5rem)/1.24 var(--serif);max-width:18em;color:#eddfc9}
+.enter-observatory {display:inline-flex;align-items:center;gap:1.2em;margin:12px 0 0;padding:.88em 1.3em;background:#edcc91;color:#241d13;text-decoration:none;font-weight:600;border-radius:2px;transition:box-shadow .2s,transform .2s}
+.enter-observatory:hover {box-shadow:0 0 32px #f4c77640;transform:translateY(-3px)}
+.cabinet {min-width:0;text-align:center}
+.cabinet-stage {position:relative;isolation:isolate;display:grid;place-items:center;height:clamp(245px,47svh,500px);perspective:900px}
+.engraving {position:absolute;width:min(90%,43vh);aspect-ratio:1;border:1px solid #d9bd7c55;border-radius:50%;background:radial-gradient(circle,#e6cd8340,transparent 66%);box-shadow:0 0 0 8px #dab7820b,0 0 0 9px #d5b87d40,0 0 0 18px #dab78208}
+.engraving:after {content:'';position:absolute;inset:-17px;border:2px dashed #d9c8a54d;border-radius:50%;animation:instrument-turn 120s linear infinite}
+.exhibit,.guide-object {width:100%;height:100%;max-height:inherit;object-fit:contain;filter:drop-shadow(0 20px 18px #0008)}
+.exhibit {position:absolute;inset:0;animation:exhibit-in .65s ease both}
+.exhibit-title {display:flex;justify-content:center;align-items:center;gap:15px;margin-top:8px}
+.exhibit-title h2 {color:#f8e9cf;font:400 clamp(1.4rem,2.4vw,2.15rem) var(--serif);min-width:min(13em,65%)}
+.exhibit-title button,.cabinet-controls button,.collection-strip button {color:inherit;cursor:pointer;background:transparent;border:1px solid #bda98366}
+.exhibit-title button {width:42px;height:42px;border-radius:50%;font-size:1.2rem}
+.cabinet-controls {min-height:44px;display:flex;justify-content:center;gap:4px;margin:8px auto}
+.cabinet-controls button {border:0;border-bottom:1px solid transparent;padding:7px 10px;font-size:.62rem;color:#d9c9ad}
+.cabinet-controls button[aria-pressed=true]{border-color:#e5c991;color:white}
+.collection-strip {display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid #afa08055;background:#111a1beb}
+.collection-strip button {display:flex;text-align:left;align-items:center;gap:8px;padding:14px clamp(8px,1.4vw,30px);border:0;border-right:1px solid #afa08044;min-height:68px;font:1.05rem/1.05 var(--serif);transition:background .25s}
+.collection-strip img {width:42px;height:42px;object-fit:contain}
+.collection-strip button:hover,.collection-strip button[aria-pressed=true],.exhibit-title button:hover {background:#645a3f55}
+.instrument {position:relative;width:100%;height:100%;display:grid;grid-template-rows:1fr auto;place-items:center}
+.armillary-stage {display:grid;place-items:center;width:100%;height:100%;touch-action:pan-y;cursor:grab;perspective:750px}
+.armillary-stage:active {cursor:grabbing}
+.armillary {width:min(47vw,30vh);aspect-ratio:1;position:relative;transform-style:preserve-3d}
+.armillary i {position:absolute;inset:0;border:5px ridge #dcb471;border-radius:50%;box-shadow:0 0 4px #dbbd75}
+.globe {position:absolute;inset:31%;border-radius:50%;background:radial-gradient(at 30% 25%,#99c8ba,#2e5c65 38%,#081820 80%);box-shadow:0 0 20px #a8cebf44}
+.bearing {display:flex;align-items:center;gap:10px;background:#111b1cda;padding:5px 12px;color:#e5cd9e}.bearing input{width:95px;accent-color:#d8af66}
+.onboarding {grid-template-columns:minmax(0,1fr) minmax(345px,46%);min-height:calc(100svh - 64px);background:#f0e6d2}
+.onb-art {overflow:hidden;display:grid;place-items:center}.onb-art .art-slot img{filter:brightness(.53)}
+.guide-object {position:relative;max-width:70%;height:56vh;animation:exhibit-in .7s ease both;pointer-events:none}
+.onb-card {align-self:center;justify-self:center;animation:rise-in .45s ease both}
+.onb-card .title {font-size:clamp(1.8rem,3.1vw,3rem);line-height:1.06}
+.choice,.chip,.btn,.data tr,.asp {transition:background .2s,box-shadow .2s,opacity .25s,transform .2s}
+.choice:hover,.chip:hover,.chart-page .seg:hover {transform:translateY(-2px)}
+.chart-page {animation:rise-in .5s ease both}
+.chart-visual {background:radial-gradient(ellipse at 50% 42%,#fff7df,#e7d8b9 85%);border-radius:8px;padding:clamp(10px,2vw,30px);box-shadow:inset 0 0 0 1px #a6895655}
+.chart-tables,.chart-page .stack>.card {box-shadow:0 8px 30px #4b36150f}
+.planet {cursor:pointer}.planet-target {fill:transparent}.planet.selected .planet-target,.planet:hover .planet-target,.planet:focus .planet-target {fill:#c5a35966}
+.planet-detail {text-align:center;min-height:38px;padding:7px;margin-top:4px;border-top:1px solid #9b80534a;font:1rem var(--serif)}
+.chart-page .data tr:hover {background:#cfb27830}
+@keyframes rise-in {from {opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes exhibit-in {from{opacity:0;transform:translateY(12px) scale(.94) rotate(-2deg)}to{opacity:1;transform:none}}
+@keyframes instrument-turn {to{transform:rotate(360deg)}}
+@media(max-width:760px){
+ .atlas-bar{height:52px}.observatory{min-height:calc(100svh - 52px)}
+ .observatory-layout{grid-template-columns:1fr;gap:20px;padding:25px 20px 12px}
+ .observatory h1{font-size:clamp(5.2rem,18vw,8rem)}.sky-intro{font-size:1.35rem;margin:0}.folio-label{margin:0;padding-top:9px}
+ .cabinet-stage{height:clamp(190px,29svh,300px)}.engraving{width:min(54vw,24vh)}
+ .collection-strip{grid-template-columns:repeat(3,1fr)}.collection-strip button{font-size:.9rem;padding:7px;min-height:46px}.collection-strip img{width:30px;height:36px}
+ .onboarding{display:flex;flex-direction:column}.onb-art{height:145px;min-height:0}.guide-object{height:140px}.onb-card{padding:24px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

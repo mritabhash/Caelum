@@ -4,32 +4,13 @@ import type { BirthProfileInput, Tradition } from '../../../../packages/shared/s
 import { ArtSlot } from '../components/ArtSlot';
 import { EMPTY_BIRTH, PlaceSearch, TimeFields } from '../components/BirthForm';
 import { BrowserChart } from './BrowserChart';
-import { Orrery } from '../components/Orrery';
-import { ErrorNote, Field, Rule } from '../components/ui';
+import { Observatory } from '../components/Observatory';
+import { ErrorNote, Field } from '../components/ui';
 import { LANGUAGES, useI18n } from '../i18n';
 import { go, useApp } from '../state';
 
 export function Welcome() {
-  const { t } = useI18n();
-  return (
-    <main className="welcome" id="main">
-      <div className="welcome-art">
-        <ArtSlot slot="hero-atlas" decorative />
-        <Orrery />
-      </div>
-      <div className="welcome-copy">
-        <p className="eyebrow">{t('app.name')}</p>
-        <h1 className="display">{t('welcome.title')}</h1>
-        <Rule />
-        <p className="lede">{t('welcome.body')}</p>
-        <div className="actions">
-          <a className="btn btn-primary" href="#/onboarding">{t('welcome.begin')}</a>
-          <a className="btn btn-quiet" href="#/auth">{t('welcome.signin')}</a>
-        </div>
-        <p className="hint">{t(STATIC_PAGES ? 'onb.pages_note' : 'welcome.note')}</p>
-      </div>
-    </main>
-  );
+  return <Observatory />;
 }
 
 const INTERESTS = ['career', 'relationships', 'growth', 'timing', 'learning', 'family'];
@@ -73,8 +54,10 @@ export function Onboarding() {
 
   return (
     <main className="onboarding" id="main">
-      <div className="onb-art"><ArtSlot slot="onboarding-sky" decorative /></div>
-      <form className="onb-card" onSubmit={(e: { preventDefault(): void }) => { e.preventDefault(); if (!canNext) return; if (step < total - 1) setStep(step + 1); else if (STATIC_PAGES) setStep(total); else finish(); }}>
+      <div className="onb-art"><ArtSlot slot="onboarding-sky" decorative />
+        <img key={step} className="guide-object" src={'/assets/collection/' + ['scholar','sphere','tower','telescope'][step] + '.png'} alt="" />
+      </div>
+      <form key={step} className="onb-card" onSubmit={(e: { preventDefault(): void }) => { e.preventDefault(); if (!canNext) return; if (step < total - 1) setStep(step + 1); else if (STATIC_PAGES) setStep(total); else finish(); }}>
         <p className="eyebrow">{t('onb.step', { n: step + 1, total })}</p>
         <div className="progress" aria-hidden="true"><span style={{ width: `${((step + 1) / total) * 100}%` }} /></div>
 

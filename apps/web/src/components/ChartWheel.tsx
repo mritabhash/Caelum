@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import type { WesternChart } from '../../../../packages/shared/src/types';
 import { HARD, HARMONIOUS, PLANET_GLYPH, SIGN_GLYPH, SIGNS } from '../astro';
 import { useI18n } from '../i18n';
@@ -26,6 +26,8 @@ function spread(items: { key: string; lon: number }[], min = 7): Map<string, num
 
 export function ChartWheel({ chart }: { chart: WesternChart }) {
   const { t } = useI18n();
+  const [selected, setSelected] = useState('sun');
+  const detail = chart.planets.find(p => p.key === selected);
   const asc = chart.angles?.ascendant.longitude ?? 0;
   // longitude -> screen angle: ascendant on the left (9 o'clock), signs counter-clockwise
   const ang = (lon: number) => ((180 + (lon - asc)) * Math.PI) / 180;
@@ -37,7 +39,7 @@ export function ChartWheel({ chart }: { chart: WesternChart }) {
 
   return (
     <figure className="wheel">
-      <svg viewBox="0 0 500 500" role="img" aria-labelledby="wheel-title wheel-desc">
+      <svg viewBox="0 0 500 500" role="group" aria-labelledby="wheel-title wheel-desc">
         <title id="wheel-title">{t('chart.title')}</title>
         <desc id="wheel-desc">
           {bodies.map((p) => `${t(`planet.${p.key}`)} ${t(`sign.${p.sign}`)} ${p.dms}`).join(', ')}
@@ -87,7 +89,7 @@ export function ChartWheel({ chart }: { chart: WesternChart }) {
         {chart.aspects.filter((a) => lonOf.has(a.a) && lonOf.has(a.b) && a.aspect !== 'conjunction').map((a, i) => {
           const [x1, y1] = pt(lonOf.get(a.a)!, R_ASPECT), [x2, y2] = pt(lonOf.get(a.b)!, R_ASPECT);
           const cls = HARMONIOUS.has(a.aspect) ? 'asp soft' : HARD.has(a.aspect) ? 'asp hard' : 'asp';
-          return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} className={cls} style={{ opacity: Math.max(0.25, 1 - a.orb / 9) }} />;
+          return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} className={cls} style={{ opacity: (a.a === selected || a.b === selected) ? .95 : .14 }} />;
         })}
         {bodies.map((p) => {
           const shown = placed.get(p.key) ?? p.longitude;
@@ -95,7 +97,10 @@ export function ChartWheel({ chart }: { chart: WesternChart }) {
           const [tx, ty] = pt(p.longitude, R_SIGN_IN - 8);
           const [lx, ly] = pt(shown, R_PLANET + 14);
           return (
-            <g key={p.key} className="planet">
+            <g key={p.key} className={'planet' + (p.key === selected ? ' selected' : '')} role="button" tabIndex={0}
+              aria-label={t('planet.'+p.key)} aria-pressed={p.key===selected} onClick={() => setSelected(p.key)}
+              onKeyDown={(e: {key:string; preventDefault():void}) => {if(e.key==='Enter'||e.key===' '){e.preventDefault();setSelected(p.key);}}}>
+              <circle cx={x} cy={y} r="16" className="planet-target" />
               <line x1={tx} y1={ty} x2={lx} y2={ly} className="planet-leader" />
               <text x={x} y={y} className="planet-glyph" textAnchor="middle" dominantBaseline="central">{PLANET_GLYPH[p.key]}</text>
               <text x={x} y={y + 15} className="planet-deg" textAnchor="middle">{Math.floor(p.degree_in_sign)}°{p.retrograde ? '℞' : ''}</text>
@@ -104,6 +109,7 @@ export function ChartWheel({ chart }: { chart: WesternChart }) {
         })}
         <circle cx={C} cy={C} r={3} className="hub" />
       </svg>
+      {detail && <figcaption className="planet-detail" aria-live="polite"><strong>{t('planet.'+detail.key)}</strong> {t('sign.'+detail.sign)} · {detail.dms}</figcaption>}
     </figure>
   );
 }
